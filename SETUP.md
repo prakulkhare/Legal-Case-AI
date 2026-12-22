@@ -76,6 +76,36 @@ npm start
 2. Create an API key
 3. Add it to backend `.env` as `GEMINI_API_KEY`
 
+### 6. Payments (Razorpay)
+
+Add these to the backend `.env` for live checkout:
+
+```
+RAZORPAY_KEY_ID=rzp_test_xxx
+RAZORPAY_KEY_SECRET=your_secret
+```
+
+Create keys at https://dashboard.razorpay.com/app/keys. Without keys, Billing still works in demo mode so plans and limits can be tested locally.
+
+Plans:
+- Free — ₹0, 5 analyses, 20 chats, 1 document
+- Pro — ₹999 / month
+- Firm — ₹2499 / month
+
+### 7. RAG Document Chat (optional)
+
+1. Log in and open **Document Chat** in the sidebar
+2. Upload a PDF or paste legal text to train your knowledge base
+3. Ask questions — answers are retrieved from your indexed documents
+4. Case analysis on the Dashboard also uses your trained documents when available
+
+**Train a PDF via API:**
+```bash
+curl -X POST http://localhost:5000/api/train/pdf \
+  -F "file=@your-document.pdf" \
+  -F "userId=YOUR_FIREBASE_UID"
+```
+
 ## Troubleshooting
 
 ### Backend won't start
@@ -105,10 +135,11 @@ npm start
 3. Open browser to `http://localhost:3000`
 4. Sign up for a new account
 5. Try analyzing a case on the Dashboard
-6. Save the analyzed case
-7. View cases in the Cases page
-8. Update your profile
-9. Test settings (change password, etc.)
+6. Open **Document Chat**, upload a PDF, and ask a question about it
+7. Save the analyzed case
+8. View cases in the Cases page
+9. Update your profile
+10. Test settings (change password, etc.)
 
 ## Production Deployment
 

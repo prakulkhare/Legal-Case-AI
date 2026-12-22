@@ -9,6 +9,7 @@ import {
   FaChevronDown,
   FaBars,
   FaTimes,
+  FaComments,
 } from "react-icons/fa";
 
 export default function HomePage() {
@@ -17,6 +18,7 @@ export default function HomePage() {
   const [scrolled, setScrolled] = useState(false);
 
   const featuresRef = useRef(null);
+  const pricingRef = useRef(null);
   const quickLinksRef = useRef(null);
   const aboutRef = useRef(null);
   const contactRef = useRef(null);
@@ -34,6 +36,7 @@ export default function HomePage() {
 
   const navLinks = [
     { label: "Features", ref: featuresRef },
+    { label: "Pricing", ref: pricingRef },
     { label: "Quick Links", ref: quickLinksRef },
     { label: "About", ref: aboutRef },
     { label: "Contact", ref: contactRef },
@@ -153,7 +156,7 @@ export default function HomePage() {
             </span>
           </h1>
           <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-10">
-            Analyze cases, spot risks, and get clear recommendations with our AI.
+            Analyze cases, train PDFs for retrieval, and chat with your legal documents.
             Built for lawyers and legal teams.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -185,12 +188,18 @@ export default function HomePage() {
           <p className="text-gray-600 dark:text-gray-400 text-center max-w-2xl mx-auto mb-12">
             One platform for analysis, case management, and secure collaboration.
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <FeatureCard
               icon={<FaRobot size={44} className="text-blue-600" />}
               title="AI Legal Insights"
               description="Analyze cases, statutes, and precedents in minutes. Get summaries, risks, and recommendations."
               gradient="from-blue-500 to-blue-600"
+            />
+            <FeatureCard
+              icon={<FaComments size={44} className="text-indigo-600" />}
+              title="Document RAG Chat"
+              description="Upload PDFs, train your knowledge base, and ask questions grounded in your own legal documents."
+              gradient="from-indigo-500 to-indigo-600"
             />
             <FeatureCard
               icon={<FaUserShield size={44} className="text-emerald-600" />}
@@ -204,6 +213,49 @@ export default function HomePage() {
               description="Manage all cases in one place. Track progress and get insights tailored to you."
               gradient="from-purple-500 to-purple-600"
             />
+          </div>
+        </div>
+      </section>
+
+      <section
+        ref={pricingRef}
+        className="scroll-mt-20 px-4 sm:px-6 py-16 sm:py-20"
+      >
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-bold text-center mb-4">Pricing</h2>
+          <p className="text-gray-600 dark:text-gray-400 text-center max-w-2xl mx-auto mb-12">
+            Start free. Upgrade when you need more analyses, chats, and documents.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              ["Free", "₹0", ["5 analyses / month", "20 chats / month", "1 document"]],
+              ["Pro", "₹999", ["100 analyses / month", "500 chats / month", "25 documents"]],
+              ["Firm", "₹2499", ["Unlimited analyses", "Unlimited chat", "Unlimited documents"]],
+            ].map(([name, price, items]) => (
+              <div
+                key={name}
+                className="rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-6 shadow-md"
+              >
+                <h3 className="text-xl font-bold">{name}</h3>
+                <p className="text-3xl font-bold mt-2">
+                  {price}
+                  <span className="text-sm font-normal text-gray-500"> / month</span>
+                </p>
+                <ul className="mt-4 space-y-2 text-sm text-gray-600 dark:text-gray-300">
+                  {items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="text-center mt-8">
+            <Link
+              to="/login"
+              className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition"
+            >
+              Choose a plan <FaArrowRight />
+            </Link>
           </div>
         </div>
       </section>

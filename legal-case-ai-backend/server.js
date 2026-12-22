@@ -7,6 +7,10 @@ const connectDB = require("./config/database");
 const analyzeRoute = require("./routes/analyze");
 const casesRoute = require("./routes/cases");
 const profileRoute = require("./routes/profile");
+const documentsRoute = require("./routes/documents");
+const chatRoute = require("./routes/chat");
+const trainRoute = require("./routes/train");
+const billingRoute = require("./routes/billing");
 
 // Connect to MongoDB
 connectDB();
@@ -30,6 +34,10 @@ app.get("/", (req, res) => {
 app.use("/api/analyze", analyzeRoute);
 app.use("/api/cases", casesRoute);
 app.use("/api/profile", profileRoute);
+app.use("/api/documents", documentsRoute);
+app.use("/api/chat", chatRoute);
+app.use("/api/train", trainRoute);
+app.use("/api/billing", billingRoute);
 
 // Start server
 app.listen(PORT, () => {

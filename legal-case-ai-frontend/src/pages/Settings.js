@@ -8,7 +8,7 @@ import {
 } from "firebase/auth";
 import { auth } from "../firebaseConfig";
 import { toast } from "react-toastify";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FaTimes } from "react-icons/fa";
 
 const API_URL = "http://localhost:5000/api";
@@ -146,6 +146,13 @@ export default function Settings() {
           className="w-5 h-5"
         />
       </div>
+
+      <Link
+        to="/billing"
+        className="block w-full mb-4 text-center bg-blue-600 hover:bg-blue-700 text-white py-2 rounded transition"
+      >
+        Manage billing
+      </Link>
 
       <button
         onClick={() => setShowPasswordModal(true)}

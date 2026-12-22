@@ -29,6 +29,7 @@ export default function Dashboard() {
 
   const [caseText, setCaseText] = useState("");
   const [analysis, setAnalysis] = useState("");
+  const [analysisSources, setAnalysisSources] = useState([]);
   const [loadingAI, setLoadingAI] = useState(false);
   const [showSaveModal, setShowSaveModal] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -59,25 +60,32 @@ export default function Dashboard() {
 
     setLoadingAI(true);
     setAnalysis("");
+    setAnalysisSources([]);
 
     try {
       const response = await fetch(`${API_URL}/analyze`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ caseText }),
+        body: JSON.stringify({ caseText, userId: user?.uid }),
       });
 
       if (!response.ok) {
         const errorText = await response.text();
-        setAnalysis(
-          `❌ Backend error (${response.status}):\n${errorText || "Unknown error."}`
-        );
+        let message = errorText || "Unknown error.";
+        try {
+          message = JSON.parse(errorText).error || message;
+        } catch {
+          /* keep raw text */
+        }
+        if (response.status === 402) toast.error(message);
+        setAnalysis(`❌ ${message}`);
         setLoadingAI(false);
         return;
       }
 
       const data = await response.json();
       setAnalysis(data.analysis || "⚠️ No analysis received.");
+      setAnalysisSources(data.sources || []);
     } catch (error) {
       console.error("Error analyzing case:", error);
       setAnalysis("❌ Failed to connect to backend. Please try again.");
@@ -115,6 +123,7 @@ export default function Dashboard() {
         setShowSaveModal(false);
         setCaseText("");
         setAnalysis("");
+        setAnalysisSources([]);
         setSaveFormData({ title: "", summary: "" });
         setTimeout(() => navigate("/cases"), 1200);
       } else {
@@ -131,6 +140,7 @@ export default function Dashboard() {
   const handleClear = () => {
     setCaseText("");
     setAnalysis("");
+    setAnalysisSources([]);
     setShowSaveModal(false);
     setSaveFormData({ title: "", summary: "" });
     toast.info("Cleared");
@@ -277,8 +287,22 @@ export default function Dashboard() {
               <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-full" />
             </div>
           ) : analysis ? (
-            <div className="p-4 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap">
-              {analysis}
+            <div className="space-y-3">
+              <div className="p-4 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap">
+                {analysis}
+              </div>
+              {analysisSources.length > 0 && (
+                <div className="p-3 rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800">
+                  <p className="text-xs font-semibold text-blue-700 dark:text-blue-300 mb-1">
+                    Grounded in your documents:
+                  </p>
+                  {analysisSources.map((src, i) => (
+                    <p key={i} className="text-xs text-blue-600 dark:text-blue-400">
+                      {src.source} (relevance: {src.score})
+                    </p>
+                  ))}
+                </div>
+              )}
             </div>
           ) : (
             <div className="p-6 rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600 text-center text-gray-500 dark:text-gray-400 text-sm">
