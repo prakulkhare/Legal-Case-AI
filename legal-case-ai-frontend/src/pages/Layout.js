@@ -8,6 +8,8 @@ import {
   FaHome,
   FaUser,
   FaFolderOpen,
+  FaComments,
+  FaCreditCard,
   FaCog,
   FaSignOutAlt,
   FaBalanceScale,
@@ -95,6 +97,32 @@ export default function Layout() {
           >
             <FaFolderOpen />
             {sidebarOpen && "Cases"}
+          </NavLink>
+
+          <NavLink
+            to="/chat"
+            className={({ isActive }) =>
+              `flex items-center gap-3 text-left font-medium hover:text-blue-600 dark:hover:text-blue-400 ${
+                isActive ? "font-bold text-blue-700 dark:text-blue-300" : ""
+              } ${sidebarOpen ? "justify-start" : "justify-center"}`
+            }
+            title="Document Chat"
+          >
+            <FaComments />
+            {sidebarOpen && "Document Chat"}
+          </NavLink>
+
+          <NavLink
+            to="/billing"
+            className={({ isActive }) =>
+              `flex items-center gap-3 text-left font-medium hover:text-blue-600 dark:hover:text-blue-400 ${
+                isActive ? "font-bold text-blue-700 dark:text-blue-300" : ""
+              } ${sidebarOpen ? "justify-start" : "justify-center"}`
+            }
+            title="Billing"
+          >
+            <FaCreditCard />
+            {sidebarOpen && "Billing"}
           </NavLink>
 
           <NavLink
